@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}School details &middot; TC System{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>School details</h1><p>Printed in the header of every certificate.</p></div></div>
+
+<div class="card">
+  <form class="grid" method="post">
+    <div class="full"><label>School name</label><input name="name" required value="{{ school.name }}"></div>
+    <div class="full"><label>Address</label><input name="address" value="{{ school.address }}"></div>
+    <div><label>Affiliation</label><input name="affiliation" value="{{ school.affiliation }}"></div>
+    <div><label>School code</label><input name="school_code" value="{{ school.school_code }}"></div>
+    <div><label>Phone</label><input name="phone" value="{{ school.phone }}"></div>
+    <div><label>Principal's name</label><input name="principal" value="{{ school.principal }}"></div>
+    <div class="full form-actions"><button class="btn" type="submit">Save</button></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Database not reachable</h2>
+  <p>The app could not talk to MongoDB. Make sure <code>mongod</code> is running and that <code>MONGO_URI</code> in <code>config.py</code> is correct.</p>
+  <p style="color:var(--ink-soft);font-size:13px">{{ message }}</p>
+  <a class="btn" href="{{ url_for('dashboard') }}">Try again</a>
+</div>
+{% endblock %}

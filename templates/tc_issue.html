@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Issue TC &middot; TC System{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Issue Transfer Certificate</h1><p>Issuing a TC marks the student as transferred.</p></div></div>
+
+<div class="summary">
+  <div><span>Student</span><b>{{ s.name }}</b></div>
+  <div><span>Admission No.</span><b>{{ s.admission_no }}</b></div>
+  <div><span>Father</span><b>{{ s.father_name }}</b></div>
+  <div><span>Date of birth</span><b>{{ s.dob | dmy }}</b></div>
+  <div><span>Current class</span><b>{{ s.current_class }}</b></div>
+</div>
+
+<div class="card">
+  <form class="grid" method="post">
+    <div>
+      <label>Class in which last studied *</label>
+      <select name="class_last_studied" required>
+        {% for c in classes %}<option {{ 'selected' if s.current_class == c }}>{{ c }}</option>{% endfor %}
+      </select>
+    </div>
+    <div><label>Qualified for promotion to</label><input name="promotion_class" placeholder="e.g. Class 9"></div>
+    <div>
+      <label>School dues *</label>
+      <select name="fees_status" required>
+        <option>All dues cleared</option>
+        <option>Dues pending</option>
+      </select>
+    </div>
+    <div><label>Date of leaving *</label><input type="date" name="date_of_leaving" required value="{{ today }}"></div>
+    <div>
+      <label>General conduct *</label>
+      <select name="conduct" required><option>Good</option><option>Very Good</option><option>Excellent</option><option>Satisfactory</option></select>
+    </div>
+    <div><label>Reason for leaving *</label><input name="reason" required placeholder="e.g. Parent's transfer / Change of city"></div>
+    <div class="full"><label>Remarks</label><textarea name="remarks" rows="2"></textarea></div>
+    <div class="full form-actions">
+      <button class="btn seal" type="submit" onclick="return confirm('Issue the TC and mark this student as transferred?')">Issue TC</button>
+      <a class="btn ghost" href="{{ url_for('student_list') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

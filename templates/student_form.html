@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Add student &middot; TC System{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Add student</h1><p>These details are copied onto the certificate when a TC is issued.</p></div></div>
+
+<div class="card">
+  <form class="grid" method="post">
+    <div><label>Admission No. *</label><input name="admission_no" required value="{{ s.get('admission_no', '') }}"></div>
+    <div><label>Student name *</label><input name="name" required value="{{ s.get('name', '') }}"></div>
+    <div><label>Father's / Guardian's name *</label><input name="father_name" required value="{{ s.get('father_name', '') }}"></div>
+    <div><label>Mother's name</label><input name="mother_name" value="{{ s.get('mother_name', '') }}"></div>
+    <div>
+      <label>Gender *</label>
+      <select name="gender" required>
+        {% for g in ['Male', 'Female', 'Other'] %}<option {{ 'selected' if s.get('gender') == g }}>{{ g }}</option>{% endfor %}
+      </select>
+    </div>
+    <div><label>Date of birth *</label><input type="date" name="dob" required value="{{ s.get('dob', '') }}"></div>
+    <div><label>Nationality</label><input name="nationality" value="{{ s.get('nationality', 'Indian') }}"></div>
+    <div><label>Religion / Category</label><input name="category" placeholder="e.g. Hindu / General" value="{{ s.get('category', '') }}"></div>
+    <div><label>Date of admission *</label><input type="date" name="admission_date" required value="{{ s.get('admission_date', '') }}" max="{{ today }}"></div>
+    <div>
+      <label>Class at admission *</label>
+      <select name="class_admitted" required>{% for c in classes %}<option {{ 'selected' if s.get('class_admitted') == c }}>{{ c }}</option>{% endfor %}</select>
+    </div>
+    <div>
+      <label>Current class *</label>
+      <select name="current_class" required>{% for c in classes %}<option {{ 'selected' if s.get('current_class') == c }}>{{ c }}</option>{% endfor %}</select>
+    </div>
+    <div class="full"><label>Address</label><textarea name="address" rows="2">{{ s.get('address', '') }}</textarea></div>
+    <div class="full form-actions">
+      <button class="btn" type="submit">Save student</button>
+      <a class="btn ghost" href="{{ url_for('student_list') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

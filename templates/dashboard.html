@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ school.name }}</h1>
+    <p>{{ school.address }}</p>
+  </div>
+  <a class="btn" href="{{ url_for('student_add') }}">+ Add student</a>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>{{ stats.total }}</b><span>Students on register</span></div>
+  <div class="stat"><b>{{ stats.active }}</b><span>Currently studying</span></div>
+  <div class="stat"><b>{{ stats.issued }}</b><span>TCs issued (all time)</span></div>
+  <div class="stat"><b>{{ stats.this_year }}</b><span>TCs issued this year</span></div>
+</div>
+
+<div class="card">
+  <div class="page-head" style="margin-bottom:8px">
+    <h2>Recently issued</h2>
+    <a class="btn ghost small" href="{{ url_for('tc_list') }}">View register</a>
+  </div>
+  {% if recent %}
+  <div class="table-wrap">
+    <table>
+      <tr><th>TC No.</th><th>Student</th><th>Class</th><th>Leaving date</th><th></th></tr>
+      {% for r in recent %}
+      <tr>
+        <td><b>{{ r.tc_no }}</b></td>
+        <td>{{ r.student.name }}</td>
+        <td>{{ r.class_last_studied }}</td>
+        <td>{{ r.date_of_leaving | dmy }}</td>
+        <td><a class="btn small" href="{{ url_for('tc_pdf', tc_no=r.tc_no) }}" target="_blank">Open PDF</a></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% else %}
+  <div class="empty">No certificates issued yet. Add a student, then issue the first TC.</div>
+  {% endif %}
+</div>
+{% endblock %}

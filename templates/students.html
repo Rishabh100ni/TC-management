@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Students &middot; TC System{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Students</h1><p>Search the register and issue a Transfer Certificate.</p></div>
+  <a class="btn" href="{{ url_for('student_add') }}">+ Add student</a>
+</div>
+
+<form class="search" method="get" action="{{ url_for('student_list') }}">
+  <input name="q" value="{{ q }}" placeholder="Search by name, admission no. or father's name">
+  <select name="status">
+    <option value="" {% if not status %}selected{% endif %}>All status</option>
+    <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+    <option value="transferred" {% if status == 'transferred' %}selected{% endif %}>Transferred</option>
+  </select>
+  <button class="btn" type="submit">Search</button>
+</form>
+
+<div class="card table-wrap">
+  {% if rows %}
+  <table>
+    <tr><th>Adm. No.</th><th>Name</th><th>Father</th><th>Class</th><th>DOB</th><th>Status</th><th></th></tr>
+    {% for s in rows %}
+    <tr>
+      <td><b>{{ s.admission_no }}</b></td>
+      <td>{{ s.name }}</td>
+      <td>{{ s.father_name }}</td>
+      <td>{{ s.current_class }}</td>
+      <td>{{ s.dob | dmy }}</td>
+      <td><span class="badge {{ s.status }}">{{ s.status }}</span></td>
+      <td>
+        {% if s.status == 'active' %}
+          <a class="btn seal small" href="{{ url_for('tc_issue', admission_no=s.admission_no) }}">Issue TC</a>
+        {% else %}
+          <a class="btn ghost small" href="{{ url_for('tc_list', q=s.admission_no) }}">View TC</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <div class="empty">No students found.</div>
+  {% endif %}
+</div>
+{% endblock %}
